@@ -10,12 +10,9 @@ export default function ExtensionsHub() {
   const isMobile = useBreakpoint(SETTINGS_COMPACT_MAX_WIDTH);
   const marketplace = useMarketplaceEnabled();
 
-  if (isMobile) {
-    return <ExtensionsMobileHub />;
-  }
-
   if (marketplace.isLoading) return null;
-  return (
-    <Navigate to={marketplace.isEnabled ? "/marketplace" : "/mcp"} replace />
-  );
+  // With the Marketplace on, Customize is just the Marketplace, on phones too.
+  if (marketplace.isEnabled) return <Navigate to="/marketplace" replace />;
+  if (isMobile) return <ExtensionsMobileHub />;
+  return <Navigate to="/mcp" replace />;
 }
